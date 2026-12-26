@@ -31,24 +31,15 @@ class MyWorker @AssistedInject constructor(
     private val crashTrackerService: CrashTrackerService,
 ) : CoroutineWorker(appContext, workerParams) {
     override suspend fun doWork(): Result {
-        PrintLogs.printInfo(" MyWorker ")
+        PrintLogs.printInfo("MyWorker ")
         crashTrackerService.log(this::class.simpleName, "doWork: running my work")
         delay(2_000L)
+        val blurLevel = inputData.getString(KEY_input_data) 
+        PrintLogs.printInfo("MyWorker -> doWork "+blurLevel)
+        val outputData = workDataOf(KEY_output_data to " blurLevel "+blurLevel)
+       return Result.success(outputData)
 
-        val blurLevel = inputData.getInt(KEY_input_data, 1)
-        PrintLogs.printInfo(" MyWorker -> doWork "+blurLevel)
-        return withContext(Dispatchers.IO) {
-            return@withContext try {
-                PrintLogs.printInfo(" MyWorker -> doWork Result.success ")
-                val outputData = workDataOf(KEY_output_data to " blurLevel "+blurLevel)
-                delay(1000)
-                Result.success(outputData)
-            } catch (e: Exception) {
-                PrintLogs.printE(" MyWorker -> Exception  "+e.message)
-                val outputData = workDataOf(KEY_output_data to " Exception  "+e.message)
-                Result.failure(outputData)
-            }
-        }
+
     }
 
 

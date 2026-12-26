@@ -70,7 +70,7 @@ class MainRepositoryImpl @Inject constructor(
 
     private fun createInputDataForWorkRequest(blurLevel: Int): Data {
         val builder = Data.Builder()
-        builder.putInt(KEY_input_data, blurLevel)
+        builder.putString( KEY_input_data," "+blurLevel)
         return builder.build()
     }
 }

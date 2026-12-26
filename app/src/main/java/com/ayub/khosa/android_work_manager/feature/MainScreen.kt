@@ -1,6 +1,7 @@
 package com.ayub.khosa.android_work_manager.feature
 
 import android.annotation.SuppressLint
+import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -23,13 +24,18 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
 import com.ayub.khosa.android_work_manager.R
+import com.ayub.khosa.android_work_manager.utils.KEY_output_data
 import com.ayub.khosa.android_work_manager.utils.PrintLogs
 
 @SuppressLint("SuspiciousIndentation")
@@ -44,7 +50,8 @@ fun MainScreen(  description: String, modifier: Modifier = Modifier) {
     val uiState by viewModel.blurUiState.collectAsStateWithLifecycle()
 
 
-        Box(
+
+    Box(
             modifier = modifier.wrapContentSize(),
             contentAlignment = Alignment.Center
         ) {
@@ -80,26 +87,36 @@ fun MainScreen(  description: String, modifier: Modifier = Modifier) {
 
                             viewModel.cancelWork()
                         })
-
-
-
                 when (uiState) {
                     is BlurUiState.Default -> {
                         PrintLogs.printInfo(" BlurUiState.Default ")
-                        Text("BlurUiState.Default ")
                     }
 
                     is BlurUiState.Loading -> {
-
                         PrintLogs.printInfo(" BlurUiState.Loading ")
-                        Text("BlurUiState.Loading ")
+                        Text(" Loading ")
                     }
 
                     is BlurUiState.Complete -> {
                         PrintLogs.printInfo(" BlurUiState.Complete ")
-                        Text("BlurUiState.Complete ")
+                        Text("  "+ (uiState as BlurUiState.Complete).outputUri)
                     }
                 }
+
+//                val context: Context = LocalContext.current
+//                val workManager = remember { WorkManager.getInstance(context) }
+//                val workInfos = workManager.getWorkInfosByTagLiveData("TAG_WORK_NAME").observeAsState()
+//
+//                workInfos.value?.forEach {workInfo->
+//                    if (workInfo?.state == WorkInfo.State.SUCCEEDED) {
+//                        val data = workInfo?.outputData?.getString(KEY_output_data)
+//                        PrintLogs.printInfo(" data "+data)
+//                        Text(" uiState Complete "+ data)
+//                    }
+//                }
+
+
+
 
 
             }

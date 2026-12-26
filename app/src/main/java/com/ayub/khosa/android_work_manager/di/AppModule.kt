@@ -7,6 +7,7 @@ import androidx.work.WorkManager
 import com.ayub.khosa.android_work_manager.data.MainRepository
 import com.ayub.khosa.android_work_manager.data.MainRepositoryImpl
 import com.ayub.khosa.android_work_manager.service.CrashTrackerService
+import com.ayub.khosa.android_work_manager.worker.CustomWorkerFactory
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.Module
 import dagger.Provides
@@ -26,16 +27,6 @@ class AppModule {
 
 
 
-//    @Provides
-//    @Singleton
-//    fun provideworkManager(@ApplicationContext appContext: Context): WorkManager {
-//        val workManager = WorkManager.getInstance(appContext)
-//        return workManager
-//    }
-
-
-
-
     @Provides
     @Singleton
     fun provideCrashTracker() = CrashTrackerService()
@@ -44,6 +35,15 @@ class AppModule {
     @Provides
     @Singleton
     fun provideUserRepository( context: Context): MainRepository = MainRepositoryImpl(context)
+
+
+    @Provides
+    @Singleton
+    fun provideCustomWorkerFactory(
+        crashTrackerService: CrashTrackerService
+    ): CustomWorkerFactory {
+        return CustomWorkerFactory(crashTrackerService)
+    }
 
 
 }

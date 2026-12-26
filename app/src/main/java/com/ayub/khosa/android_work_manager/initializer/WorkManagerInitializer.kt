@@ -1,16 +1,17 @@
 package com.ayub.khosa.android_work_manager.initializer
 import android.content.Context
-import androidx.hilt.work.HiltWorkerFactory
 import androidx.startup.Initializer
 import androidx.work.Configuration
 import androidx.work.WorkManager
 import com.ayub.khosa.android_work_manager.di.InitializerEntryPoint
+import com.ayub.khosa.android_work_manager.worker.CustomWorkerFactory
 import javax.inject.Inject
+
 
 class WorkManagerInitializer : Initializer<WorkManager>, Configuration.Provider {
 
     @Inject
-    lateinit var workerFactory: HiltWorkerFactory
+    lateinit var workerFactory: CustomWorkerFactory
     override fun create(context: Context): WorkManager {
         InitializerEntryPoint.resolve(context).inject(this)
         WorkManager.initialize(context, workManagerConfiguration)
@@ -27,3 +28,4 @@ class WorkManagerInitializer : Initializer<WorkManager>, Configuration.Provider 
             .build()
 
 }
+

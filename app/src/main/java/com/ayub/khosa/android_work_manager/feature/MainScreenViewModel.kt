@@ -6,8 +6,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.work.WorkInfo
-import com.ayub.khosa.android_work_manager.MainApplication
 import com.ayub.khosa.android_work_manager.data.MainRepository
+import com.ayub.khosa.android_work_manager.utils.KEY_input_data
 import com.ayub.khosa.android_work_manager.utils.KEY_output_data
 import com.ayub.khosa.android_work_manager.utils.PrintLogs
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -28,10 +28,17 @@ class MainScreenViewModel @Inject constructor(
 
     val blurUiState: StateFlow<BlurUiState> = mainRepository.outputWorkInfo
         .map { info ->
-             val outputImageUri = info?.outputData?.getString(KEY_output_data)
+
+
+
+
             when {
-                info?.state?.isFinished == true && !outputImageUri.isNullOrEmpty() -> {
-                    BlurUiState.Complete(outputUri = outputImageUri)
+                info?.state?.isFinished == true  -> {
+                    val outputImageUri = info?.outputData?.getString(KEY_output_data)
+
+                    PrintLogs.printInfo(" MainScreenViewModel  isFinished  outputImageUri .. "+outputImageUri)
+
+                    BlurUiState.Complete(outputUri = ""+outputImageUri)
                 }
                 info?.state == WorkInfo.State.CANCELLED -> {
                     BlurUiState.Default
@@ -67,21 +74,6 @@ class MainScreenViewModel @Inject constructor(
     }
 
 
-
-//    /**
-//     * Factory for [BlurViewModel] that takes [BluromaticRepository] as a dependency
-//     */
-//    companion object {
-//        val Factory: ViewModelProvider.Factory = viewModelFactory {
-//            initializer {
-//                val bluromaticRepository =
-//                    (this[APPLICATION_KEY] as MainApplication).container.bluromaticRepository
-//                MainScreenViewModel(
-//                    bluromaticRepository = bluromaticRepository
-//                )
-//            }
-//        }
-//    }
 
 }
 

@@ -21,12 +21,6 @@ import com.ayub.khosa.android_work_manager.service.CrashTrackerService
 import com.ayub.khosa.android_work_manager.ui.theme.AndroidWorkManagerTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.unit.dp
 import com.ayub.khosa.android_work_manager.data.MainRepository
 import com.ayub.khosa.android_work_manager.feature.MainScreen
 
@@ -37,8 +31,8 @@ class MainActivity : ComponentActivity() {
     lateinit var crashTrackerService: CrashTrackerService
 
 
-    @Inject
-    lateinit var mainrepository: MainRepository
+//    @Inject
+//    lateinit var mainrepository: MainRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
