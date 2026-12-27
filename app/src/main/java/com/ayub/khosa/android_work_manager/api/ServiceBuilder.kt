@@ -2,7 +2,6 @@ package com.ayub.khosa.android_work_manager.api
 
 
 
-import com.ayub.khosa.android_work_manager.livedata.LiveDataCallAdapterFactory
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
@@ -12,7 +11,7 @@ class ServiceBuilder {
     private val retrofitBuilder: Retrofit.Builder by lazy {
         Retrofit.Builder()
             .baseUrl(baseUrl)
-            .addCallAdapterFactory(LiveDataCallAdapterFactory())
+//            .addCallAdapterFactory(LiveDataCallAdapterFactory())
             .addConverterFactory(GsonConverterFactory.create())
     }
 
