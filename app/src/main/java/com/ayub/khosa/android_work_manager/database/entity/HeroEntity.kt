@@ -1,0 +1,18 @@
+package com.ayub.khosa.android_work_manager.database.entity
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "superhero")
+data class HeroEntity(
+    @PrimaryKey
+    @ColumnInfo(name = "id")
+    val id: Long,
+
+    @ColumnInfo(name = "name")
+    val name: String,
+
+    @ColumnInfo(name = "slug")
+    val slug: String
+)

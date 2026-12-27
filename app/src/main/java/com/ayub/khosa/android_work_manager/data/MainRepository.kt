@@ -1,14 +1,16 @@
 package com.ayub.khosa.android_work_manager.data
 
 import androidx.work.WorkInfo
+import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.flow.Flow
-import java.util.UUID
 
 
 interface MainRepository {
 
-      val outputWorkInfo: Flow<WorkInfo>
-      suspend fun applyBlur(inputLavel: Int)
+    val outputWorkInfo: Flow<WorkInfo>
+    suspend fun initWorkManager()
 
-      suspend fun cancelWork()
+
+
+
 }
