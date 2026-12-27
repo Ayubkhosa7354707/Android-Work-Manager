@@ -4,14 +4,15 @@ import androidx.startup.Initializer
 import androidx.work.Configuration
 import androidx.work.WorkManager
 import com.ayub.khosa.android_work_manager.di.InitializerEntryPoint
-import com.ayub.khosa.android_work_manager.worker.CustomWorkerFactory
+import com.ayub.khosa.android_work_manager.worker.factory.CustomWorkerFactory
+import com.ayub.khosa.android_work_manager.worker.factory.WrapperWorkerFactory
 import javax.inject.Inject
 
 
 class WorkManagerInitializer : Initializer<WorkManager>, Configuration.Provider {
 
     @Inject
-    lateinit var workerFactory: CustomWorkerFactory
+    lateinit var workerFactory: WrapperWorkerFactory
     override fun create(context: Context): WorkManager {
         InitializerEntryPoint.resolve(context).inject(this)
         WorkManager.initialize(context, workManagerConfiguration)

@@ -21,7 +21,6 @@ import com.ayub.khosa.android_work_manager.service.CrashTrackerService
 import com.ayub.khosa.android_work_manager.ui.theme.AndroidWorkManagerTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import com.ayub.khosa.android_work_manager.data.MainRepository
 import com.ayub.khosa.android_work_manager.feature.MainScreen
 
 @AndroidEntryPoint

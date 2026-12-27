@@ -66,5 +66,24 @@ dependencies {
     // Kotlin + coroutines
     implementation("androidx.work:work-runtime-ktx:2.9.0")
 
+    // Room
+    val roomVersion = "2.8.5" // Or keep "2.6.1" if you aren't upgrading yet
+    implementation("androidx.room:room-runtime:$roomVersion")
+    implementation("androidx.room:room-ktx:$roomVersion")
+    ksp("androidx.room:room-compiler:$roomVersion")
+
+    // ViewModel
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0")
+// LiveData
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.11.0")
+
+    // coil image loading library
+    implementation("io.coil-kt.coil3:coil-compose:3.0.4")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.4")
+
+// retrofit
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
 
 }
